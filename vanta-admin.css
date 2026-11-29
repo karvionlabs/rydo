@@ -1,0 +1,948 @@
+/* VANTA Admin Dashboard & CMS Design System */
+
+:root {
+  --admin-bg: #090a0f;
+  --admin-surface: #10121a;
+  --admin-surface-light: #161a24;
+  --admin-border: rgba(255, 255, 255, 0.08);
+  --admin-border-hover: rgba(255, 255, 255, 0.18);
+  --admin-accent: #f17849;
+  --admin-accent-glow: rgba(241, 120, 73, 0.25);
+  --admin-cyan: #00e5ff;
+  --admin-text-primary: #f4efe6;
+  --admin-text-secondary: #9aa1ad;
+  --admin-text-muted: #626875;
+  --admin-font: 'JetBrains Mono', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+}
+
+.vanta-admin-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--admin-bg);
+  color: var(--admin-text-primary);
+  font-family: var(--admin-font);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.vanta-admin-topbar {
+  height: 64px;
+  background: rgba(16, 18, 26, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  flex-shrink: 0;
+}
+
+.vanta-admin-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vanta-admin-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #fff;
+}
+
+.vanta-admin-badge {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(241, 120, 73, 0.15);
+  color: var(--admin-accent);
+  border: 1px solid rgba(241, 120, 73, 0.3);
+}
+
+.vanta-admin-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #10b981;
+  margin-right: 6px;
+}
+
+.vanta-admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vanta-admin-btn-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--admin-border);
+  border-radius: 6px;
+  color: var(--admin-text-primary);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.vanta-admin-btn-live:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.vanta-admin-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--admin-text-secondary);
+  padding: 0.35rem 0.75rem;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 20px;
+}
+
+/* Layout Body */
+.vanta-admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.vanta-admin-sidebar {
+  width: 260px;
+  background: var(--admin-surface);
+  border-right: 1px solid var(--admin-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  flex-shrink: 0;
+}
+
+.vanta-admin-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.vanta-admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  color: var(--admin-text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.vanta-admin-nav-item:hover {
+  color: #fff;
+  background: var(--admin-surface-light);
+  border-color: var(--admin-border);
+}
+
+.vanta-admin-nav-item.is-active {
+  color: #fff;
+  background: rgba(241, 120, 73, 0.12);
+  border-color: rgba(241, 120, 73, 0.35);
+  box-shadow: 0 0 15px rgba(241, 120, 73, 0.1);
+}
+
+.vanta-admin-nav-item .nav-icon {
+  font-size: 1.1rem;
+}
+
+.vanta-admin-sidebar-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--admin-border);
+  font-size: 0.75rem;
+  color: var(--admin-text-muted);
+}
+
+/* Main Content Area */
+.vanta-admin-main {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  background: radial-gradient(circle at top right, rgba(241, 120, 73, 0.04) 0%, transparent 60%);
+}
+
+.vanta-admin-page-header {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--admin-border);
+  padding-bottom: 1.25rem;
+}
+
+.vanta-admin-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.vanta-admin-page-subtitle {
+  font-size: 0.85rem;
+  color: var(--admin-text-secondary);
+}
+
+/* Cards & Grids */
+.vanta-admin-grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.vanta-admin-stat-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease;
+}
+
+.vanta-admin-stat-card:hover {
+  border-color: var(--admin-border-hover);
+}
+
+.vanta-admin-stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--admin-text-muted);
+}
+
+.vanta-admin-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.vanta-admin-stat-note {
+  font-size: 0.75rem;
+  color: var(--admin-accent);
+}
+
+/* Fleet Cards */
+.vanta-admin-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.vanta-admin-fleet-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.vanta-admin-fleet-card.is-active-bike {
+  border-color: rgba(241, 120, 73, 0.45);
+  box-shadow: 0 0 25px rgba(241, 120, 73, 0.08);
+}
+
+.vanta-admin-fleet-card-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-live {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-standby {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--admin-text-muted);
+  border: 1px solid var(--admin-border);
+}
+
+.vanta-admin-bike-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 0.2rem;
+}
+
+.vanta-admin-bike-tagline {
+  font-size: 0.8rem;
+  color: var(--admin-text-secondary);
+  line-height: 1.5;
+  min-height: 2.5rem;
+}
+
+.vanta-admin-bike-specs-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--admin-border);
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.vanta-admin-bike-spec-item {
+  flex: 1;
+}
+
+.vanta-admin-bike-spec-item dt {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+
+.vanta-admin-bike-spec-item dd {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.vanta-admin-card-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.vanta-admin-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--admin-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #ff8f66;
+  box-shadow: 0 0 15px var(--admin-accent-glow);
+}
+
+.btn-secondary {
+  background: var(--admin-surface-light);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Forms */
+.vanta-admin-form-section {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.vanta-admin-form-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vanta-admin-form-section-desc {
+  font-size: 0.8rem;
+  color: var(--admin-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.vanta-admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.vanta-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.vanta-admin-field label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--admin-text-secondary);
+}
+
+.vanta-admin-field input,
+.vanta-admin-field textarea,
+.vanta-admin-field select {
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: border-color 0.15s ease;
+}
+
+.vanta-admin-field input:focus,
+.vanta-admin-field textarea:focus,
+.vanta-admin-field select:focus {
+  outline: none;
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 10px rgba(241, 120, 73, 0.2);
+}
+
+/* 3D Guide Callout Boxes */
+.vanta-guide-box {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-left: 4px solid var(--admin-accent);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.vanta-guide-box h3 {
+  color: #fff;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vanta-guide-box p {
+  color: var(--admin-text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.vanta-guide-checklist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.vanta-guide-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--admin-text-primary);
+  background: var(--admin-bg);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--admin-border);
+}
+
+.vanta-guide-step-num {
+  background: var(--admin-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Authentication Gatekeeper / Login Wall */
+.vanta-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: radial-gradient(circle at center, #141722 0%, #08090d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: var(--admin-font);
+}
+
+.vanta-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(16, 18, 26, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(241, 120, 73, 0.08);
+  animation: vantaFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vantaFadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.vanta-auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.vanta-auth-lock-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  filter: drop-shadow(0 0 16px rgba(241, 120, 73, 0.4));
+}
+
+.vanta-auth-header h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.vanta-auth-header p {
+  font-size: 0.82rem;
+  color: var(--admin-text-secondary);
+  line-height: 1.5;
+}
+
+.vanta-auth-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  animation: vantaShake 0.4s ease;
+}
+
+@keyframes vantaShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.vanta-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.vanta-auth-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vanta-auth-input:focus {
+  outline: none;
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 3px var(--admin-accent-glow);
+}
+
+.vanta-auth-submit-btn {
+  background: var(--admin-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.vanta-auth-submit-btn:hover {
+  background: #ff8f66;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px var(--admin-accent-glow);
+}
+
+.vanta-auth-back-btn {
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vanta-auth-back-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vanta-admin-btn-logout {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.vanta-admin-btn-logout:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.vanta-admin-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #10b981;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 100000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: vantaFadeIn 0.2s ease;
+}
+
+/* Dashboard Form & Grid Enhancements */
+.vanta-admin-content-section {
+  max-width: 960px;
+  animation: vantaFadeIn 0.25s ease;
+}
+
+.vanta-section-header {
+  margin-bottom: 2rem;
+}
+
+.vanta-section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.vanta-section-header p {
+  color: var(--admin-text-secondary);
+  font-size: 0.88rem;
+}
+
+.vanta-admin-card-form {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.vanta-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.vanta-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vanta-form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.vanta-form-group input,
+.vanta-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.vanta-form-group input:focus,
+.vanta-form-group textarea:focus {
+  outline: none;
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 3px var(--admin-accent-glow);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.vanta-grid-specs-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.vanta-btn-primary {
+  background: var(--admin-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px var(--admin-accent-glow);
+}
+
+.vanta-btn-primary:hover {
+  background: #ff8f66;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--admin-accent-glow);
+}
+
+.vanta-btn-secondary {
+  background: transparent;
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.vanta-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.vanta-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.vanta-fleet-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.vanta-fleet-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.vanta-fleet-card.is-active-bike {
+  border-color: var(--admin-accent);
+  background: rgba(241, 120, 73, 0.04);
+  box-shadow: 0 0 25px rgba(241, 120, 73, 0.12);
+}
+
+.vanta-fleet-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.vanta-fleet-brand {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--admin-accent);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.vanta-fleet-card-header h3 {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-top: 0.25rem;
+}
+
+.vanta-status-live-badge {
+  font-size: 0.65rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #10b981;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.vanta-status-standby-badge {
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text-secondary);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.vanta-fleet-desc {
+  font-size: 0.82rem;
+  color: var(--admin-text-secondary);
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.vanta-fleet-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: var(--admin-bg);
+  border-radius: 8px;
+  padding: 0.75rem;
+  border: 1px solid var(--admin-border);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.vanta-fleet-stats-row small {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--admin-text-secondary);
+  text-transform: uppercase;
+}
+
+.vanta-fleet-stats-row strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.vanta-fleet-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.vanta-btn-activate {
+  flex: 1;
+  background: var(--admin-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vanta-btn-activate:hover {
+  background: #ff8f66;
+}
+
+.vanta-btn-delete {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+
+.vanta-btn-delete:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+}
